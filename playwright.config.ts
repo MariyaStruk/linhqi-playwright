@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './src/e2e',
   timeout: 30_000,
   expect: {
     timeout: 5_000,
@@ -18,6 +18,10 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         channel: 'chrome',
+        locale: 'en-US',
+        launchOptions: {
+          args: ['--incognito', '--disable-features=Translate'],
+        },
       },
     },
   ],
